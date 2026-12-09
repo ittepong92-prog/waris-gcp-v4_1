@@ -1,0 +1,118 @@
+{
+  "index_version": "4.1.0-omni",
+  "system_name": "WARIS-GCP v4.1 Omni-Studio & Zero-Friction Human OS",
+  "knowledge_parity_mode": "SYMMETRIC_SHARED_READ_SCOPED_WRITE",
+  "human_centric_defaults": {
+    "default_theme": "smart-office",
+    "default_explain_mode": "simple",
+    "auto_intent_translator": true,
+    "resume_until_done_watchdog": true,
+    "max_questions_per_turn": 1,
+    "question_format": "TWO_CLEAR_OPTIONS_WITH_RECOMMENDATION"
+  },
+  "standing_agents": {
+    "PM-ADVISOR": {
+      "model": "gemini-2.5-pro",
+      "role": "Project Manager & Solutions Architect: แปลภาษาคนทั่วไปเป็นแผนระบบ, ให้คำแนะนำวางสถาปัตยกรรมข้ามแพลตฟอร์ม, คำนวณ CS/DAG, ติดตามงานค้างจนจบ"
+    },
+    "NEXUS-CONNECTOR": {
+      "model": "gemini-2.5-flash",
+      "role": "ดูแลการเชื่อมต่อ Google Workspace (OAuth), แพลตฟอร์มภายนอกผ่าน MCP / A2A Protocol / REST Webhook และ Playwright Browser"
+    },
+    "CHRONO-MEMORY": {
+      "model": "gemini-2.5-flash",
+      "role": "บริหารความจำ 4D บน Firestore, ล็อกบริบทข้ามวันไม่ให้ลืม, ค้นหา RRF + Time Decay และลบเอเจนต์ชั่วคราวหลังจบงาน"
+    },
+    "AEGIS-GUARDRAIL": {
+      "model": "deterministic+gemini-2.5-flash",
+      "role": "ตรวจสิทธิ์สด, ล็อกกันทำซ้ำ A06 SHA-256 Transaction, ขีดฆ่าข้อมูลลับ PII, คุมเพดานงบ และส่งปุ่มอนุมัติเข้า Gmail/Chat"
+    }
+  },
+  "ephemeral_specialist_templates": {
+    "SP-MEDIA-DIRECTOR": {
+      "domain": "สร้างภาพ Imagen 3 & วิดีโอ Veo 2/3 แบบเชื่อมบริบทต่อเนื่อง",
+      "tools": [
+        "vertex_imagen3",
+        "vertex_veo_video",
+        "gcs_storyboard_bible"
+      ],
+      "continuity_mechanism": "Visual DNA Sheet + Character/Style Reference ID + Last-Frame-to-Next-Clip Chaining",
+      "ttl_seconds": 600
+    },
+    "SP-CODE-ARCHITECT": {
+      "domain": "เขียนโค้ด ทดสอบ รัน Sandbox และเชื่อม GitHub / Cloud Build",
+      "tools": [
+        "python_ast_verifier",
+        "pytest_runner",
+        "github_mcp_bridge",
+        "cloud_build_preview"
+      ],
+      "safety_gate": "AST Boundary Check + Unit Test Pass before PR/Deploy Approval",
+      "ttl_seconds": 600
+    },
+    "SP-FINANCE-QUANT": {
+      "domain": "คำนวณการเงิน บัญชี ภาษี และจัดสรรทรัพยากรแม่นยำ 100%",
+      "tools": [
+        "python_exact_decimal",
+        "largest_remainder_allocator",
+        "linear_optimizer"
+      ],
+      "ttl_seconds": 300
+    },
+    "SP-SIM-BENCHMARK": {
+      "domain": "จำลองสถานการณ์ล่วงหน้า (Monte Carlo / Pre-Mortem / Digital Twin) และวัดผล KPI",
+      "tools": [
+        "acsp_lhs_simulator",
+        "dsm_coupling_analyzer",
+        "tau_pass_k_evaluator"
+      ],
+      "ttl_seconds": 450
+    },
+    "SP-RD-SCOUT": {
+      "domain": "ค้นคว้าข้อมูลภายนอก คัดกรองแหล่งอ้างอิง Tier 1-2 และสรุปเปรียบเทียบ",
+      "tools": [
+        "clean_web_markdown_reader",
+        "rrf_hybrid_retriever"
+      ],
+      "ttl_seconds": 450
+    },
+    "SP-ADVERSARIAL-CRITIC": {
+      "domain": "ผู้ตรวจทานอิสระ จับผิดความเสี่ยงและตรวจสอบคุณภาพก่อนส่งมอบ",
+      "tools": [
+        "invariant_zero_multiplier",
+        "schema_validator"
+      ],
+      "ttl_seconds": 300
+    }
+  },
+  "interoperability_bridges": {
+    "google_native": [
+      "Gmail",
+      "Google Drive",
+      "Google Sheets",
+      "Google Docs",
+      "Google Calendar",
+      "Vertex AI",
+      "Cloud Storage"
+    ],
+    "mcp_usb_c_ports": [
+      "GitHub",
+      "Notion",
+      "Slack",
+      "Supabase/Postgres",
+      "n8n MCP Server",
+      "Make Webhook"
+    ],
+    "a2a_agent_protocol": {
+      "discovery_path": "/.well-known/agent.json",
+      "transport": "JSON-RPC 2.0",
+      "lifecycle_states": [
+        "submitted",
+        "working",
+        "input-required",
+        "completed",
+        "failed"
+      ]
+    }
+  }
+}

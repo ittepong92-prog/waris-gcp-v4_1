@@ -1,0 +1,33 @@
+{
+  "name": "WARIS-GCP-Omni-Orchestrator",
+  "version": "4.1.0",
+  "description": "100% Google Cloud Symmetric Multi-Agent OS with Advisory PM, Media Continuity (Imagen/Veo), Verified Coding, and Pre-Execution Simulation.",
+  "protocol_version": "A2A-1.0",
+  "capabilities": {
+    "streaming": true,
+    "pushNotifications": true,
+    "stateTransitionHistory": true
+  },
+  "skills": [
+    {
+      "id": "advisory-pm",
+      "name": "System Architecture & Cross-Platform Advisory PM"
+    },
+    {
+      "id": "media-continuity",
+      "name": "Context-Chained Image & Video Studio (Imagen 3 + Veo)"
+    },
+    {
+      "id": "verified-coding",
+      "name": "AST-Verified Code Generation & Git/Cloud Run Automation"
+    },
+    {
+      "id": "exact-finance",
+      "name": "Fixed-Point Decimal Financial & Optimization Engine"
+    },
+    {
+      "id": "pre-exec-sim",
+      "name": "Monte Carlo / LHS Simulation & Tau-Bench Evaluation"
+    }
+  ]
+}
