@@ -1,0 +1,26 @@
+name: WARIS Install and Run
+on:
+  push:
+    paths:
+      - '.github/workflows/waris-runtime.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  runtime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install application and dependencies
+        run: docker build -t waris-runtime:4.1 ./waris-gcp-v4_1
+      - name: Start WARIS application
+        run: docker run -d --name waris-runtime -p 127.0.0.1:8080:8080 waris-runtime:4.1
+      - name: Confirm running application
+        run: |
+          curl --fail --show-error --silent --retry 20 --retry-connrefused --retry-delay 2 http://127.0.0.1:8080/health
+          echo
+          docker ps --filter name=waris-runtime
+      - name: Runtime logs
+        if: always()
+        run: docker logs waris-runtime || true
