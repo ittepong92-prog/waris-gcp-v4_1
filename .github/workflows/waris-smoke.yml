@@ -1,0 +1,21 @@
+name: WARIS simulation smoke test
+on:
+  push:
+    paths:
+      - '.github/workflows/waris-smoke.yml'
+      - 'waris-gcp-v4_1/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Check Python syntax and run existing benchmark
+        working-directory: waris-gcp-v4_1
+        run: |
+          python3 -m compileall -q src
+          python3 src/waris/sim_benchmark.py
+          bash -n install.sh
